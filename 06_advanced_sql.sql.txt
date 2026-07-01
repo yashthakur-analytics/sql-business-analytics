@@ -1,0 +1,35 @@
+SELECT
+    p.ProductName,
+    SUM(od.Quantity * p.Price) AS Revenue,
+    RANK() OVER (
+        ORDER BY SUM(od.Quantity * p.Price) DESC
+    ) AS Revenue_Rank
+FROM OrderDetails od
+JOIN Products p
+    ON od.ProductID = p.ProductID
+GROUP BY p.ProductName;
+
+WITH CustomerSpending AS (
+    SELECT
+        c.CustomerName,
+        SUM(od.Quantity * p.Price) AS Total_Spent
+    FROM Customers c
+    JOIN Orders o
+        ON c.CustomerID = o.CustomerID
+    JOIN OrderDetails od
+        ON o.OrderID = od.OrderID
+    JOIN Products p
+        ON od.ProductID = p.ProductID
+    GROUP BY c.CustomerName
+)
+
+SELECT
+    CustomerName,
+    Total_Spent,
+    CASE
+        WHEN Total_Spent >= 8000 THEN 'High Value'
+        WHEN Total_Spent >= 4000 THEN 'Medium Value'
+        ELSE 'Low Value'
+    END AS Customer_Category
+FROM CustomerSpending
+ORDER BY Total_Spent DESC;

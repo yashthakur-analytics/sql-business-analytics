@@ -1,0 +1,26 @@
+-- ==========================================
+-- Project: SQL Business Analytics
+-- File: 03_data_import.sql
+-- Description: Data Import Documentation
+-- ==========================================
+
+/*
+Data Source:
+orders_frostonline.xlsx
+
+Tables Imported:
+- Categories
+- Customers
+- Employees
+- Orders
+- OrderDetails
+- Products
+- Shippers
+- Suppliers
+
+Import Method:
+SQL Server Import Wizard
+
+Validation:
+Row counts verified after import.
+*/

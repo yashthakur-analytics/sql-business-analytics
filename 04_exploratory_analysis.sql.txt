@@ -1,0 +1,15 @@
+SELECT COUNT(*) AS Total_Categories FROM Categories;
+
+SELECT COUNT(*) AS Total_Customers FROM Customers;
+
+SELECT COUNT(*) AS Total_Employees FROM Employees;
+
+SELECT COUNT(*) AS Total_Shippers FROM Shippers;
+
+SELECT COUNT(*) AS Total_Suppliers FROM Suppliers;
+
+SELECT COUNT(*) AS Total_Products FROM Products;
+
+SELECT COUNT(*) AS Total_Orders FROM Orders;
+
+SELECT COUNT(*) AS Total_OrderDetails FROM OrderDetails;

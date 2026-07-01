@@ -1,0 +1,126 @@
+-- ==========================================
+-- Project: SQL Business Analytics
+-- File: 02_table_creation.sql
+-- Description: Create all tables and relationships
+-- ==========================================
+
+USE EcommerceAnalytics;
+GO
+
+-- =========================
+-- Categories
+-- =========================
+CREATE TABLE Categories (
+    CategoryID INT PRIMARY KEY,
+    CategoryName VARCHAR(20),
+    DescriptionText VARCHAR(100)
+);
+
+-- =========================
+-- Customers
+-- =========================
+CREATE TABLE Customers (
+    CustomerID INT PRIMARY KEY,
+    CustomerName VARCHAR(50),
+    ContractName VARCHAR(20),
+    Address VARCHAR(80),
+    City VARCHAR(20),
+    PostalCode VARCHAR(10),
+    Country VARCHAR(20)
+);
+
+-- =========================
+-- Employees
+-- =========================
+CREATE TABLE Employees (
+    EmployeeID INT PRIMARY KEY,
+    LastName VARCHAR(40),
+    FirstName VARCHAR(20),
+    BirthDate DATE,
+    Photo VARCHAR(100),
+    Notes VARCHAR(500)
+);
+
+-- =========================
+-- Shippers
+-- =========================
+CREATE TABLE Shippers (
+    ShipperID INT PRIMARY KEY,
+    ShipperName VARCHAR(30),
+    Phone VARCHAR(14)
+);
+
+-- =========================
+-- Suppliers
+-- =========================
+CREATE TABLE Suppliers (
+    SupplierID INT PRIMARY KEY,
+    SuppliersName VARCHAR(80),
+    ContactName VARCHAR(30),
+    Address VARCHAR(80),
+    City VARCHAR(20),
+    PostalCode VARCHAR(10),
+    Country VARCHAR(20),
+    Phone VARCHAR(16)
+);
+
+-- =========================
+-- Products
+-- =========================
+CREATE TABLE Products (
+    ProductID INT PRIMARY KEY,
+    ProductName VARCHAR(80),
+    SuppliersID INT,
+    CategoryID INT,
+    Unit VARCHAR(50),
+    Price FLOAT,
+
+    CONSTRAINT FK_Products_Categories
+        FOREIGN KEY (CategoryID)
+        REFERENCES Categories(CategoryID),
+
+    CONSTRAINT FK_Products_Suppliers
+        FOREIGN KEY (SuppliersID)
+        REFERENCES Suppliers(SupplierID)
+);
+
+-- =========================
+-- Orders
+-- =========================
+CREATE TABLE Orders (
+    OrderID INT PRIMARY KEY,
+    CustomerID INT,
+    EmployeeID INT,
+    OrderDate DATE,
+    ShipperID INT,
+
+    CONSTRAINT FK_Orders_Customers
+        FOREIGN KEY (CustomerID)
+        REFERENCES Customers(CustomerID),
+
+    CONSTRAINT FK_Orders_Employees
+        FOREIGN KEY (EmployeeID)
+        REFERENCES Employees(EmployeeID),
+
+    CONSTRAINT FK_Orders_Shippers
+        FOREIGN KEY (ShipperID)
+        REFERENCES Shippers(ShipperID)
+);
+
+-- =========================
+-- OrderDetails
+-- =========================
+CREATE TABLE OrderDetails (
+    OrderDetailID INT PRIMARY KEY,
+    OrderID INT,
+    ProductID INT,
+    Quantity SMALLINT,
+
+    CONSTRAINT FK_OrderDetails_Orders
+        FOREIGN KEY (OrderID)
+        REFERENCES Orders(OrderID),
+
+    CONSTRAINT FK_OrderDetails_Products
+        FOREIGN KEY (ProductID)
+        REFERENCES Products(ProductID)
+);
